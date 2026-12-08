@@ -1,0 +1,48 @@
+name: Reportar un problema
+description: Ayúdanos a identificar y corregir un error de ChatAnalyzer.
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Gracias por ayudarnos a mejorar ChatAnalyzer. No incluyas conversaciones privadas, números de teléfono ni datos personales."
+  - type: input
+    id: version
+    attributes:
+      label: Versión de ChatAnalyzer
+      placeholder: "Ej. 2.0.1"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Modelo de teléfono
+      placeholder: "Ej. Samsung Galaxy A..."
+    validations:
+      required: false
+  - type: input
+    id: android
+    attributes:
+      label: Versión de Android
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: ¿Qué pasos realizaste?
+      description: Explica cómo podemos reproducir el problema.
+      placeholder: "1. Abrí la aplicación...\n2. Seleccioné..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: ¿Qué esperabas que ocurriera?
+    validations:
+      required: false
+  - type: textarea
+    id: actual
+    attributes:
+      label: ¿Qué ocurrió realmente?
+    validations:
+      required: true
