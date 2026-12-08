@@ -1,0 +1,28 @@
+name: Proponer una mejora
+description: Comparte una idea para futuras versiones de ChatAnalyzer.
+title: "[Sugerencia] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Cuéntanos tu idea. No incluyas conversaciones privadas ni datos personales."
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué función o mejora propones?
+      placeholder: Describe tu idea...
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: ¿Qué problema resolvería?
+      description: Cuéntanos cómo te ayudaría esta mejora.
+    validations:
+      required: false
+  - type: textarea
+    id: alternative
+    attributes:
+      label: ¿Cómo lo resolverías actualmente?
+    validations:
+      required: false
