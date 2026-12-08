@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09071f">
+  <title>ChatAnalyzer | Tus chats tienen mucho que contar</title>
+  <meta name="description" content="Analiza tus conversaciones exportadas de WhatsApp con ChatAnalyzer para Android. Descubre estadísticas, compara conversaciones y crea informes visuales.">
+  <link rel="icon" type="image/png" href="assets/chatanalyzer-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09071f;
+      --panel: #131039;
+      --panel2: #1a1450;
+      --ink: #f5f3ff;
+      --muted: #b8b2d8;
+      --violet: #a855f7;
+      --cyan: #22d3ee;
+      --lime: #b6f23c;
+      --line: rgba(168, 85, 247, .28);
+      --head: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+      --body: "Figtree", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 400 1.05rem/1.65 var(--body); -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--head); line-height: 1.08; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.65rem, 7vw, 5rem); margin: .6rem 0 1.1rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); margin: 0 0 1rem; }
+    h3 { font-size: 1.3rem; margin: .65rem 0 .45rem; }
+    p { margin: 0; max-width: 65ch; }
+    .gradient {
+      background: linear-gradient(90deg, var(--violet), var(--cyan) 55%, var(--lime));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    header { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font: 800 1.25rem var(--head); }
+    .brand img { width: 42px; height: 42px; object-fit: cover; border-radius: 12px; }
+    nav { display: flex; gap: 1.4rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--ink); }
+    .hero {
+      padding: 4.5rem 0 4rem;
+      background: radial-gradient(55% 70% at 80% 20%, rgba(168,85,247,.22), transparent 70%),
+                  radial-gradient(45% 60% at 70% 90%, rgba(34,211,238,.15), transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr .95fr; gap: 2.5rem; align-items: center; }
+    .eyebrow { display: inline-block; color: var(--lime); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+    .lead { color: var(--muted); font-size: 1.2rem; margin-bottom: 1.6rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 50px;
+      padding: .8rem 1.3rem; border-radius: 14px; text-decoration: none; font-weight: 700;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(100deg, var(--violet), var(--cyan)); color: #09071f; }
+    .btn-secondary { border: 1px solid var(--line); color: var(--ink); }
+    .btn-secondary:hover { border-color: var(--cyan); }
+    .note { margin-top: .9rem; color: var(--muted); font-size: .9rem; }
+    .hero-art { width: 100%; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 18px 70px rgba(34,211,238,.10); }
+    section { padding: 4.2rem 0; }
+    .alt { background: linear-gradient(180deg, rgba(26,20,80,.72), rgba(19,16,57,.72)); border-block: 1px solid rgba(255,255,255,.04); }
+    .section-lead { color: var(--muted); margin-bottom: 2rem; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+    .feature, .plan, .step {
+      background: rgba(26,20,80,.58); border: 1px solid var(--line); border-radius: 18px; padding: 1.35rem;
+    }
+    .feature .symbol { font-size: 1.8rem; }
+    .feature p, .plan p, .step p { color: var(--muted); }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+    .plan.premium { border-color: rgba(34,211,238,.65); box-shadow: 0 0 35px rgba(34,211,238,.08); }
+    .plan ul { padding-left: 1.2rem; color: var(--muted); }
+    .plan li { margin: .35rem 0; }
+    .plan-label { display: inline-block; font-size: .78rem; font-weight: 800; color: var(--lime); letter-spacing: .07em; text-transform: uppercase; }
+    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+    .step-number { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: #09071f; font-weight: 800; background: linear-gradient(135deg,var(--violet),var(--cyan)); }
+    .step h3 { margin-top: .8rem; }
+    details { max-width: 760px; border-top: 1px solid var(--line); padding: 1rem 0; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin-top: .65rem; color: var(--muted); }
+    code { color: var(--lime); overflow-wrap: anywhere; font-size: .9em; }
+    .hash { padding: 1rem; background: rgba(0,0,0,.22); border-radius: 12px; margin-top: .8rem; }
+    footer { padding: 2rem 0; border-top: 1px solid rgba(255,255,255,.07); color: var(--muted); font-size: .92rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    @media (max-width: 780px) {
+      .hero-grid, .features, .plans, .steps { grid-template-columns: 1fr; }
+      .hero { padding-top: 2.8rem; }
+      nav { display: none; }
+      .hero-art { max-width: 620px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="ChatAnalyzer, inicio">
+        <img src="assets/chatanalyzer-icon.png" alt="">
+        <span>ChatAnalyzer</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#versiones">Free y Premium</a>
+        <a href="#instalar">Instalación</a>
+        <a href="#ayuda">Ayuda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Analiza · Compara · Descubre</span>
+          <h1>Tus chats tienen mucho que <span class="gradient">contar.</span></h1>
+          <p class="lead">Exporta una conversación de WhatsApp, ábrela en ChatAnalyzer y descubre patrones, estadísticas y detalles que quizá nunca habías notado.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/fabriluizaga-beep/Chatanalyzer/releases/download/v2.0.1/ChatAnalyzer-2.0.1-Release.apk">Descargar para Android</a>
+            <a class="btn btn-secondary" href="#instalar">Cómo instalarla</a>
+          </div>
+          <p class="note">Android · Descarga gratuita · APK publicado por LuFaSoftware</p>
+        </div>
+        <img class="hero-art" src="assets/chatanalyzer-banner.png" alt="ChatAnalyzer: estadísticas, comparaciones y descubrimientos de conversaciones">
+      </div>
+    </section>
+
+    <section id="funciones">
+      <div class="wrap">
+        <h2>Descubre lo que cuentan tus conversaciones</h2>
+        <p class="section-lead">Una forma diferente de explorar tus chats exportados.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">📊</div>
+            <h3>Estadísticas de conversación</h3>
+            <p>Explora mensajes, participantes, actividad y otros datos de tus conversaciones.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">⚖️</div>
+            <h3>Comparaciones</h3>
+            <p>Compara dos conversaciones y observa sus estadísticas de manera independiente.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">✨</div>
+            <h3>Tarjetas e informes</h3>
+            <p>Personaliza tarjetas y genera informes visuales para conservar tus resultados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="versiones" class="alt">
+      <div class="wrap">
+        <h2>Empieza gratis. Profundiza con Premium.</h2>
+        <p class="section-lead">La versión Free permite explorar las funciones principales con resultados generales. Premium ofrece un nivel mayor de detalle y personalización.</p>
+        <div class="plans">
+          <article class="plan">
+            <span class="plan-label">Para comenzar</span>
+            <h3>Free</h3>
+            <p>Accede a las funciones principales de ChatAnalyzer y descubre una visión general de tus conversaciones.</p>
+            <ul>
+              <li>Análisis general de conversaciones</li>
+              <li>Estadísticas y resúmenes generales</li>
+              <li>Comparación general de conversaciones</li>
+              <li>Tarjetas y resultados generales</li>
+            </ul>
+          </article>
+          <article class="plan premium">
+            <span class="plan-label">Más profundidad</span>
+            <h3>Premium</h3>
+            <p>Obtén información más específica y presenta tus resultados con mayor detalle.</p>
+            <ul>
+              <li>Estadísticas más detalladas</li>
+              <li>Comparaciones avanzadas</li>
+              <li>Tarjetas personalizables</li>
+              <li>Informes PDF visuales</li>
+              <li>Experiencia sin anuncios</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div class="wrap">
+        <h2>Cómo instalar ChatAnalyzer</h2>
+        <p class="section-lead">Descarga el APK desde el enlace oficial y sigue estos pasos en tu teléfono Android.</p>
+        <div class="steps">
+          <article class="step"><span class="step-number">1</span><h3>Descarga</h3><p>Toca «Descargar para Android» y guarda <code>ChatAnalyzer-2.0.1-Release.apk</code>.</p></article>
+          <article class="step"><span class="step-number">2</span><h3>Abre el archivo</h3><p>Busca el APK en la carpeta Descargas o ábrelo desde las notificaciones.</p></article>
+          <article class="step"><span class="step-number">3</span><h3>Autoriza la instalación</h3><p>Si Android lo solicita, permite temporalmente instalar aplicaciones desde el navegador o gestor de archivos que utilizaste.</p></article>
+          <article class="step"><span class="step-number">4</span><h3>Instala y analiza</h3><p>Instala ChatAnalyzer. Luego exporta un chat desde WhatsApp y ábrelo con ChatAnalyzer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ayuda" class="alt">
+      <div class="wrap">
+        <h2>Preguntas frecuentes</h2>
+        <details>
+          <summary>¿ChatAnalyzer es una aplicación oficial de WhatsApp?</summary>
+          <p>No. ChatAnalyzer es un proyecto independiente de LuFaSoftware y no está afiliado, asociado ni respaldado por WhatsApp o Meta.</p>
+        </details>
+        <details>
+          <summary>¿Por qué Android muestra una advertencia al instalar?</summary>
+          <p>Porque estás instalando una aplicación mediante un archivo APK y no desde Google Play. Instala únicamente archivos obtenidos desde el enlace oficial de esta página.</p>
+        </details>
+        <details>
+          <summary>¿Cómo puedo comprobar el archivo descargado?</summary>
+          <p>El SHA-256 del APK publicado en la versión 2.0.1 es:</p>
+          <div class="hash"><code>66a5fcf668b96d612d2ae8668ed7155af668c5cb614c7f41a17fc47776706e4f</code></div>
+        </details>
+        <details>
+          <summary>¿Cómo activo Premium?</summary>
+          <p>Abre la sección de activación Premium dentro de la aplicación y sigue las instrucciones que aparecen allí.</p>
+        </details>
+        <details>
+          <summary>¿Encontraste un error o tienes una sugerencia?</summary>
+          <p>Compártelo en la <a href="https://github.com/fabriluizaga-beep/Chatanalyzer/issues">página de comentarios de GitHub</a>. Describe qué ocurrió y, si puedes, indica el modelo de tu teléfono.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 LuFaSoftware · Oruro, Bolivia</span>
+      <span>ChatAnalyzer no está afiliada a WhatsApp ni a Meta.</span>
+      <a href="https://github.com/fabriluizaga-beep/Chatanalyzer">Repositorio del proyecto</a>
+    </div>
+  </footer>
+</body>
+</html>
